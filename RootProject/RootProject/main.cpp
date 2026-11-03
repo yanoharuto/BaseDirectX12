@@ -1,6 +1,6 @@
 
 #include "main.h"
-
+#include <DirectXTex.h>
 using namespace DirectX;
 
 // ウィンドウに対する操作（閉じる、リサイズなど）を処理する関数
@@ -73,6 +73,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 #else
 	CreateDXGIFactory1(IID_PPV_ARGS(&_dxgiFactory));
 #endif
+
+    
 
     // ループ内で直接評価し、メモリリークを防ぐ（Releaseの管理）
     for (UINT i = 0; _dxgiFactory->EnumAdapters1(i, &baseAdapter) != DXGI_ERROR_NOT_FOUND; ++i) {
@@ -226,14 +228,15 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	vbView.StrideInBytes = sizeof(vertices[0]);
 
 	// テクスチャデータを作成
-    std::vector<TexRGBA> texturedata(256 * 256);
 
-    for (auto& rgba : texturedata) {
-        rgba.R = rand() % 256;
-        rgba.G = rand() % 256;
-        rgba.B = rand() % 256;
-        rgba.A = 255;// aは1.0とする
-    }
+    TexMetadata metadata = {};
+    ScratchImage scratchImg = {};
+    result = LoadFromWICFile(
+        L"img/test.png", WIC_FLAGS_NONE,
+        &metadata, scratchImg
+    );
+    auto img = scratchImg.GetImage(0, 0, 0);
+
     D3D12_HEAP_PROPERTIES heapprop2 = {};
 	heapprop2.Type = D3D12_HEAP_TYPE_CUSTOM; // GPU専用メモリ
 	heapprop2.CPUPageProperty = D3D12_CPU_PAGE_PROPERTY_WRITE_BACK;
@@ -241,11 +244,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	heapprop2.CreationNodeMask = 0;
 	heapprop2.VisibleNodeMask = 0;
 	D3D12_RESOURCE_DESC resdesc2 = {};
-	resdesc2.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-	resdesc2.Width = 256;
-	resdesc2.Height = 256;
-	resdesc2.DepthOrArraySize = 1;
-	resdesc2.MipLevels = 1;
+	resdesc2.Format = metadata.format;
+	resdesc2.Width = metadata.width;
+	resdesc2.Height = metadata.height;
+	resdesc2.DepthOrArraySize = metadata.arraySize;
+    resdesc2.MipLevels = metadata.mipLevels;
+    resdesc2.Dimension = static_cast<D3D12_RESOURCE_DIMENSION>(metadata.dimension);
 	resdesc2.SampleDesc.Count = 1;
 	resdesc2.SampleDesc.Quality = 0;
 	resdesc2.Dimension = D3D12_RESOURCE_DIMENSION_TEXTURE2D;
@@ -263,12 +267,15 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	);
 
     result = texbuff->WriteToSubresource(
-                    0,
-                    nullptr,
-                    texturedata.data(),
-                    sizeof(TexRGBA) * 256,
-            		sizeof(TexRGBA) * texturedata.size()
-        );
+        0,
+        nullptr,
+        img->pixels,
+        img->rowPitch,
+        img->slicePitch
+    );
+    // WIC テクスチャのロード
+
+
 	// シェーダーのコンパイル
 	ID3DBlob* vertexShaderBlob = nullptr;
 	ID3DBlob* pixelShaderBlob = nullptr;
@@ -367,6 +374,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	rootParam.DescriptorTable.pDescriptorRanges = &descTblRange;
 	rootParam.DescriptorTable.NumDescriptorRanges = 1;
 
+
+
 	// サンプラーの設定
     D3D12_STATIC_SAMPLER_DESC samplerDesc = { };
     samplerDesc.AddressU = D3D12_TEXTURE_ADDRESS_MODE_WRAP;
@@ -462,7 +471,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	result = _dev->CreateDescriptorHeap(&descHeapDesc, IID_PPV_ARGS(&texDescHeap));
 
     D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc = {};
-    srvDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+    srvDesc.Format = metadata.format;
 	srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
 	srvDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;
 	srvDesc.Texture2D.MipLevels = 1;
