@@ -111,7 +111,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\Users\Gyatuparigu\source\DirectXTex\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Gyatuparigu\source\DirectXTex\DirectXTex;C:\Users\Gyatuparigu\BaseDirectX12\RootProject\RootProject\header;C:\Users\Gyatuparigu\BaseDirectX12\RootProject\RootProject\cpp;C:\Users\Gyatuparigu\BaseDirectX12\RootProject\RootProject\img;C:\Users\Gyatuparigu\BaseDirectX12\RootProject\RootProject\json;C:\Users\Gyatuparigu\BaseDirectX12\RootProject\RootProject\shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -142,36 +142,27 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Barier.cpp" />
-    <ClCompile Include="CommandList.cpp" />
-    <ClCompile Include="CommandQue.cpp" />
-    <ClCompile Include="Descriptor.cpp" />
-    <ClCompile Include="Fence.cpp" />
-    <ClCompile Include="FilePrint.cpp" />
+    <ClCompile Include="cpp\Barier.cpp" />
+    <ClCompile Include="cpp\CommandList.cpp" />
+    <ClCompile Include="cpp\CommandQue.cpp" />
+    <ClCompile Include="cpp\Descriptor.cpp" />
+    <ClCompile Include="cpp\Fence.cpp" />
+    <ClCompile Include="cpp\FilePrint.cpp" />
+    <ClCompile Include="cpp\RootSignature.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="RootSignature.cpp" />
-    <ClCompile Include="Window.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="FilePrint.h" />
-    <ClInclude Include="main.h" />
-    <ClInclude Include="Window.h" />
+    <ClInclude Include="header\FilePrint.h" />
+    <ClInclude Include="header\main.h" />
+    <ClInclude Include="header\Window.h" />
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="BasicPixelShader.hlsl">
-      <EntryPointName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">BasicPS</EntryPointName>
-      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
-      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
-    </FxCompile>
-    <FxCompile Include="BasicVertexShader.hlsl">
-      <EntryPointName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">BasicVS</EntryPointName>
-      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
-      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
-    </FxCompile>
+    <None Include="json\PazzleSkill.json" />
+    <None Include="shader\BasicShaderHeader.hlsli" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="BasicShaderHeader.hlsli" />
-    <None Include="PazzleSkill.json" />
+    <FxCompile Include="shader\BasicPixelShader.hlsl" />
+    <FxCompile Include="shader\BasicVertexShader.hlsl" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -7,8 +7,7 @@
 #include <vector>
 #include <functional>
 #include <DirectXMath.h>
-#include "Window.h"
-#include "FilePrint.h"
+#include "C:\Users\Gyatuparigu\BaseDirectX12\RootProject\RootProject\header\Window.h"
 #include <d3dcompiler.h>
 #pragma comment(lib, "dxgi.lib")
 #pragma comment(lib, "d3d12.lib")// ディスプレイ出力機能の制御に使うAPIをインクルード

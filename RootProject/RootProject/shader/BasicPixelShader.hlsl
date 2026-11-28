@@ -1,4 +1,4 @@
-#include "BasicShaderHeader.hlsli"
+#include "C:\Users\Gyatuparigu\BaseDirectX12\RootProject\RootProject\shader\BasicShaderHeader.hlsli"
 
 
 

@@ -1,5 +1,5 @@
 
-#include "main.h"
+#include "C:\Users\Gyatuparigu\BaseDirectX12\RootProject\RootProject\header\main.h"
 #include <DirectXTex.h>
 using namespace DirectX;
 
