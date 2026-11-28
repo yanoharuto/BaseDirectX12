@@ -1,6 +1,10 @@
 
-#include "C:\Users\Gyatuparigu\BaseDirectX12\RootProject\RootProject\header\main.h"
+#include "main.h"
 #include <DirectXTex.h>
+#include <filesystem>
+#include <iostream>
+
+
 using namespace DirectX;
 
 // ウィンドウに対する操作（閉じる、リサイズなど）を処理する関数
@@ -280,10 +284,16 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	ID3DBlob* vertexShaderBlob = nullptr;
 	ID3DBlob* pixelShaderBlob = nullptr;
 	ID3DBlob* errorBlob = nullptr;
+    bool vsExists = std::filesystem::exists(
+        L"shader\\BasicVertexShader.hlsl"
+    );
 
-	result = D3DCompileFromFile(L"BasicVertexShader.hlsl", nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE, "BasicVS", "vs_5_0", D3DCOMPILE_DEBUG | D3DCOMPILE_SKIP_OPTIMIZATION, 0, &vertexShaderBlob, &errorBlob);
+    bool psExists = std::filesystem::exists(
+        L"shader\\BasicPixelShader.hlsl"
+    );
+	result = D3DCompileFromFile(L"shader\\BasicVertexShader.hlsl", nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE, "BasicVS", "vs_5_0", D3DCOMPILE_DEBUG | D3DCOMPILE_SKIP_OPTIMIZATION, 0, &vertexShaderBlob, &errorBlob);
 
-    result = D3DCompileFromFile(L"BasicPixelShader.hlsl", nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE, "BasicPS", "ps_5_0", D3DCOMPILE_DEBUG | D3DCOMPILE_SKIP_OPTIMIZATION, 0, &pixelShaderBlob, &errorBlob);
+    result = D3DCompileFromFile(L"shader\\BasicPixelShader.hlsl", nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE, "BasicPS", "ps_5_0", D3DCOMPILE_DEBUG | D3DCOMPILE_SKIP_OPTIMIZATION, 0, &pixelShaderBlob, &errorBlob);
 
 	if (FAILED(result)) {
         if (result == HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)) {
