@@ -149,19 +149,17 @@
     <ClCompile Include="cpp\CommandList.cpp" />
     <ClCompile Include="cpp\CommandQue.cpp" />
     <ClCompile Include="cpp\Descriptor.cpp" />
+    <ClCompile Include="cpp\DrawObject.cpp" />
     <ClCompile Include="cpp\Fence.cpp" />
     <ClCompile Include="cpp\FilePrint.cpp" />
     <ClCompile Include="cpp\RootSignature.cpp" />
-    <ClCompile Include="DrawObject.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="UISprite.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="DrawObject.h" />
+    <ClInclude Include="header\DrawObject.h" />
     <ClInclude Include="header\FilePrint.h" />
     <ClInclude Include="header\main.h" />
     <ClInclude Include="header\Window.h" />
-    <ClInclude Include="UISprite.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="json\PazzleSkill.json" />
